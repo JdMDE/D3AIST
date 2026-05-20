@@ -103,7 +103,7 @@ handled by R (format .rda).
 ```{r}  
 #| label: supmat2  
 #| eval: false
-
+PrependPath="/home/RAID5/SP_TRANS/FINAL_BMC_AREAS/P"
 for(i in c(1,2,5)){
     switch(as.character(i), 
            "1" = {areasn = c(0:4,"c","e")},
@@ -112,9 +112,10 @@ for(i in c(1,2,5)){
            ) 
     for(j in areasn){
         cat("Case ",i," Area ",j,"\n")
-        dirbase = paste0("~/Nextcloud/SPATIAL_TRANSCRIPTOMICS/MARKED_RESULTS_AREAS_C",
+        dirbase = paste0(PrependPath,
                          i,"/C",i,"_Area",j,"/")
-        x = do.ppp(dirbase=dirbase,case=i,ff=1,min.n = 10)
+        namebase = paste0("Case",case,"_")
+        x = do.ppp(namebase=namebase,ff=1,min.n = 10)
         save(x,file=paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,
                            ".rda"))
     }
@@ -265,12 +266,12 @@ for(desc in c("pcf")){
             load(file_desc)
             load(file_sig)
             switch(desc,
-                   "kc" = {side = oneRowSide(x=kc,sig=sig)},
-                   "Lc" = {side = oneRowSide(x=Lc,sig=sig)},
-                   "pcf" = {side = oneRowSide(x=pcf,sig=sig)}
+                   "kc" = {side_out = oneRowSide(x=kc,sig=sig)},
+                   "Lc" = {side_out = oneRowSide(x=Lc,sig=sig)},
+                   "pcf" = {side_out = oneRowSide(x=pcf,sig=sig)}
                    )
             file_sig_side = paste0("results/local/sig_side_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
-            save(side,file=file_sig_side)
+            save(side_out$side,file=file_sig_side)
         }
     }
 }
@@ -412,43 +413,36 @@ df_all
 ```{r}
 #| label: supmat9
 #| eval: false
+
 ff = 1
+desc = "kc"
+file_annotation = "annotation.rda"
+dir_figures ="figures/local/"
 
-i=1;j="c";ff=1;desc="kc";genes=c("CXCL13","CXCL10");dir_figures ="figures/local/";
-           file_annotation="annotation.rda"
+## Auxiliary function to do envelopes 
+aux_do_env = function(i,j,ff=1,genes){
+    file_x = paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
+    file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+    file_desc = paste0("results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+    file_env = paste0(dir_figures,"Case_",i,"_Area_",j,"_",genes[1],"_",genes[2],
+                      "_",desc,"_ff_",ff,"_env.png")
+    p = do_env(file_x=file_x,file_sig=file_sig,file_desc=file_desc,
+               desc="kc",genes=genes,
+               file_annotation=file_annotation,file_env=file_env)
+}
 
-p = do_env(i=1,j="c",ff=1,desc="kc",genes=c("CXCL13","CXCL10"),dir_figures ="figures/local/",
-           file_annotation="annotation.rda")
+aux_do_env(i=1,j="c",ff=1,genes =  c("CXCL13","CXCL10"))
+aux_do_env(i=1,j="e",ff=1,genes =   c("SPP1","CHI3L1"))
+aux_do_env(i=1,j="e",ff=1,genes = c("SPP1","MMP9"))
+aux_do_env(i=1,j="e",ff=1,genes =  c("MZB1","MUC5B"))
+aux_do_env(i=1,j="e",ff=1,genes =  c("SPP1","MMP3"))
+aux_do_env(i=2,j="d",ff=1,genes =   c("CHI3L1","REG3A"))
+aux_do_env(i=2,j="d",ff=1,genes =  c("SPP1","COMP"))
+aux_do_env(i=2,j="f",ff=1,genes =  c("CHI3L1","MMP12"))
+aux_do_env(i=2,j="f",ff=1,genes =  c("CHI3L1","COMP"))
+aux_do_env(i=5,j="h",ff=1,genes =  c("CXCL9","IDO1")) 
+aux_do_env(i=5,j="h",ff=1,genes =  c("CXCL9","GREM1"))
 
-do_env(i=1,j="e",ff=1,desc="kc",genes=c("SPP1","CHI3L1"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=1,j="e",ff=1,desc="kc",genes=c("SPP1","MMP9"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=1,j="e",ff=1,desc="kc",genes=c("MZB1","MUC5B"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=1,j="e",ff=1,desc="kc",genes=c("SPP1","MMP3"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=2,j="d",ff=1,desc="kc",genes=c("CHI3L1","REG3A"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=2,j="d",ff=1,desc="kc",genes=c("SPP1","COMP"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=2,j="f",ff=1,desc="kc",genes=c("CHI3L1","MMP12"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=2,j="f",ff=1,desc="kc",genes=c("CHI3L1","COMP"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=5,j="h",ff=1,desc="kc",genes=c("CXCL9","IDO1"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
-
-do_env(i=5,j="h",ff=1,desc="kc",genes=c("CXCL9","GREM1"),dir_figures ="figures/local/",
-       file_annotation="annotation.rda")
 
 
 ``` 
