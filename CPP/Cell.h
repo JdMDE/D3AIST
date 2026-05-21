@@ -9,6 +9,7 @@
 
 #include "debugging.h"
 #include "auxbin.h"
+#include "unassignedcc.h"
 
 // Forward declaration, since we need CellSet to be a friend class of Cell
 class CellSet;

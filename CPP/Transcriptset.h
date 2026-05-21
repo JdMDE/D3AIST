@@ -1,9 +1,12 @@
 #ifndef _TRANSCRIPTSET_H
 #define _TRANSCRIPTSET_H
 
-#include "Transcript.h"
 #include "ProcessCSV.h"
 #include "ndplaces.h"
+#include "Transcript.h"
+#include "unassignedcc.h"
+
+#include "Genepanel.h"
 
 //! TranscriptSet class.
 /*!
@@ -13,14 +16,13 @@ class TranscriptSet
 {
  public:
   const unsigned short default_chunksize_for_TranscriptSet=4096; /*!< Size of memory chunck to save the transcript set. Even 4 GB is not enough, but it depends on the memory of your machine */
-  const std::string UnassignedCellCode="UNASSIGNED";   /*!< This is the string used in the csv files to indicate that the transcript is outside any cell. */
   /*!
    Constructor that takes the requested binary or .csv cell description file, reads from it all relevant information and stores it inside the class.
    File type (binary or .csv) is determined from its extension.
    \param tr_file_name string: The name (if accessible) or complete path of the .csv or binary file
    \param check bool: true to check that there are no any transcritps with duplicate identifiers. This check is slow, so the parameter is by default false.
   */
-  TranscriptSet(std::string tr_file_name,bool check=false);
+  TranscriptSet(std::string tr_file_name,std::string gp_file_name,bool check=false);
   /**
    @brief Procedure to show all the data from the transcript set in .csv format
    \param out &ostream Reference to an output stream to show the information, like cout, cerr or an opened ofstream object
@@ -99,7 +101,7 @@ class TranscriptSet
  private:
   std::vector<Transcript> tset;                     /*!< A vector of transcription events to hold all of them */
   bool ValidRegName( std::string rname ) { return(tset[0].ValidRegionName(rname)); };
-  void TranscriptSetFromCSV(std::string fname);
+  void TranscriptSetFromCSV(std::string fname,std::string gpname);
   void TranscriptSetFromBin(std::string fname);
   bool CheckTranscriptSet();
 };

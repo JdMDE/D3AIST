@@ -43,9 +43,6 @@ oneRowSide = function(x,sig){
     side
 }
 
-
-
-
 #' A multitype point point is made from datasets
 #' @param dirbase Directory for the files
 #' @param case Case to be analyzed
@@ -151,7 +148,6 @@ do_graph = function(file_x,file_sig,file_sig_side,file_annotation){
     g
 }
 
-
 #' Envelopes
 #' @description
 #' Given three matrices  and a pair of genes the envelope of the rest of pairs
@@ -201,4 +197,3 @@ do_env= function(xd,i,j,ff,desc,genes,dir_figures,file_annotation){
     ggsave(file_env,p)
     p
 }
- 

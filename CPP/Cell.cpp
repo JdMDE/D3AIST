@@ -19,6 +19,12 @@ Cell::Cell(string idp,float xp,float yp,int trcp,int cpcp,int cccp,int uccp,int 
  area=areap;
  nuc_area=nuc_areap;
  
+ if (idp==UnassignedCellCode)
+ {
+  err=false;
+  return;
+ }
+
  // Some basic checks;
  if (x<0.0 || y<0.0)
  {

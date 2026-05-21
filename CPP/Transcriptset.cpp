@@ -5,7 +5,7 @@ using namespace std;
 extern string progname;
 extern bool DEB;
 
-TranscriptSet::TranscriptSet(std::string fname,bool check)
+TranscriptSet::TranscriptSet(string fname,string gpname,bool check)
 {
  if (fname.find(".csv")!=string::npos || fname.find(".CSV")!=string::npos)
  {
@@ -14,7 +14,7 @@ TranscriptSet::TranscriptSet(std::string fname,bool check)
   ifstream f(fname.c_str());
   if (!f.is_open())
    ERRPROG("Cannot open transcript file " << fname << " to read. Check for existence and permissions.\n";)
-  TranscriptSetFromCSV(fname);
+  TranscriptSetFromCSV(fname,gpname);
  }
  else
  {
@@ -27,7 +27,7 @@ TranscriptSet::TranscriptSet(std::string fname,bool check)
   CheckTranscriptSet();
 }
 
-void TranscriptSet::TranscriptSetFromCSV(std::string fname)
+void TranscriptSet::TranscriptSetFromCSV(string fname,string gpname)
 {
  unsigned long line=0;
  unsigned long long idp;
@@ -45,18 +45,35 @@ void TranscriptSet::TranscriptSetFromCSV(std::string fname)
  for (int i=0; i<num_dec_places; i++)
   cround *= 10;
 
-
  ifstream f(fname.c_str());
  // First, read the header line
  string trans_entry;
  getline(f,trans_entry);
+ vector<string_view> header=parseCSVRow(trans_entry,",");
+ unsigned int num_fields=header.size();
+ if (num_fields!=10 && (num_fields!=11))
+  ERRPROG("TranscriptSetFromCSV: header from file " << fname << " does not have 10 or 11 fields. Header is \n" << trans_entry << "\n";)
+ if (num_fields==10 && trans_entry.find("codeword_index")!=string::npos)
+  ERRPROG("TranscriptSetFromCSV: header from file " << fname << " has 10 fields but contains the field 'codeword_index' which should not be present.\nheader is \n" << trans_entry << "\n";)
+ if (num_fields==10 && gpname=="")
+  ERRPROG("TranscriptSetFromCSV: header does not contain 'codeword_index' but you haven't passed a gene panel to consult it.\nPlease, use this program with option 'T' passing as second argument the csv file with the gene panel.\n";)
+ if (num_fields==11 && gpname!="")
+  WARNPROG("TranscriptSetFromCSV: You have passed a gene panel to construct the transcript set but the original transcript has already codewords.\nThe gene panel will be ignored.\n";)
+
  if (DEB)
  {
   cout << "Header from file " << fname << ":\n";
   cout << trans_entry << endl;
+   cout << "It has " << num_fields << " fields.\n";
+  if (num_fields==10)
+   cout << "Field 'codeword_index' should not be present.\n";
   cout << "Reading transcripts. Progress in millions. Please, wait...\n";
  }
  line++;
+
+ GenePanel *Gp=nullptr;
+ if (num_fields==10)
+  Gp = new GenePanel(gpname);
 
  // Then, start reading content lines
  getline(f,trans_entry);
@@ -68,8 +85,8 @@ void TranscriptSet::TranscriptSetFromCSV(std::string fname)
   //for (size_t i=0; i<vs.size(); i++)
   // cout << "vs[" << i << "]=" << vs[i] << endl;
 
-  if (vs.size()!=11)
-   ERRPROG("Error at line " << line << " of input file " << fname << ". It hasn't 11 fields but " << vs.size() << ". Line is:\n" << trans_entry << endl;)
+  if (vs.size()!=num_fields)
+   ERRPROG("Error at line " << line << " of input file " << fname << ". It hasn't " << num_fields << " fields but " << vs.size() << ". Line is:\n" << trans_entry << endl;)
 
   idp=atol(vs[0].data());
   cell_idp=vs[1];
@@ -81,7 +98,10 @@ void TranscriptSet::TranscriptSetFromCSV(std::string fname)
   qvp=atof(vs[7].data());
   fov_namep=vs[8];
   nuc_distp=atof(vs[9].data());
-  codewordp=atoi(vs[10].data());
+  if (num_fields==11)
+   codewordp=atoi(vs[10].data());
+  else
+   codewordp=Gp->GetCodewordFromName(feat_namep,false);   // Not emit an error in absent codewords. They are mainly due to control probes.
 
   // Round to num_dec_places the position and distance
   xp=floor(cround*xp+0.5)/cround;

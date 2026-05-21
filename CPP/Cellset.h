@@ -3,10 +3,9 @@
 
 #define ITK_LEGACY_FUTURE_REMOVE
 
-#include "Cell.h"
 #include "ProcessCSV.h"
 #include "ndplaces.h"
-
+#include "Cell.h"
 
 //! Cellset class.
 /*!
@@ -80,6 +79,7 @@ class CellSet
   void SaveAsBinary(std::string fname);
  private:
   std::vector<Cell> cset;                              /*!< A vector of cells to hold all of them */
+  Cell *unassignedcell;
   void CellSetFromCSV(std::string fname);
   void CellSetFromBin(std::string fname);
   void CheckCellSet();

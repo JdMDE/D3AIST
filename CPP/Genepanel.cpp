@@ -219,14 +219,15 @@ string GenePanel::GetNameFromCodeword(int cw)
  return(panel[i].GetName());
 }
 
-int GenePanel::GetCodewordFromName(string genename)
+int GenePanel::GetCodewordFromName(string genename,bool emit_error)
 {
  size_t i=0;
  while (i<panel.size() && panel[i].GetName()!=genename)
   i++;
  if (i==panel.size())
  {
-  cerr << "Target with name " << genename << " not found in gene panel. Returning " << NoCode << " as gene code\n";
+  if (emit_error)
+   cerr << "Target with name " << genename << " not found in gene panel. Returning " << NoCode << " as gene code\n";
   return(NoCode);
  }
  return(panel[i].GetCodeword());

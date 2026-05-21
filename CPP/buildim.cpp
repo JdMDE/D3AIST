@@ -590,7 +590,7 @@ int main(int argc,char *argv[])
  
  if (DEB)
   cout << "=====================================================================\nReading transcripts from file " << tname << endl;
- TranscriptSet ts(tname);
+ TranscriptSet ts(tname,genepanelname);
 
  if (clname!="none")
  {

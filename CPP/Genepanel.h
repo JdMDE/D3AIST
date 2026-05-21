@@ -80,7 +80,7 @@ class GenePanel
    \param genename string The gene name
    @return int The gene codeword
   */
-  int GetCodewordFromName(std::string genename);
+  int GetCodewordFromName(std::string genename,bool emit_error=true);
 
   /**
    @brief Function to check if the entity with a given codeword is a gene or not

@@ -7,7 +7,7 @@ string progname;
 
 void Usage()
 {
- cerr << "Usage:\n" << progname << " <object_type> <csv_file> [<csv_cell_boundary_file>] [<csv_nucleus_boundary_file>] <bin_file>\n";
+ cerr << "Usage:\n" << progname << " <object_type> <csv_file> [<gene_panel_file>] [<csv_cell_boundary_file>] [<csv_nucleus_boundary_file>] <bin_file>\n";
  cerr << " where object_type is:\n";
  cerr << "  'p' to convert a gene panel,\n";
  cerr << "  'c' to convert a cell set,\n";
@@ -15,6 +15,7 @@ void Usage()
  cerr << "  'n' to convert a cell set plus a nucleus boundary,\n";
  cerr << "  'a' to convert a cell set, a cell boundary and a nucleus boundary, or\n";
  cerr << "  't' to convert a transcript set.\n";
+ cerr << "  'w' to convert a transcript set without codewords (needs a gene panel file as second argument).\n";
  cerr << " Arguments between [ ] will be required for the appropriate types (b,n or a) according to the type.\n";
  cerr << " The resulting binary file must be always the last argument.\n";
  exit(1);
@@ -27,7 +28,7 @@ int main(int argc,char *argv[])
  if (argc<4)
   Usage();
 
- string ncsv,nbcsv,nncsv,nbin;
+ string ncsv,ngpcsv,nbcsv,nncsv,nbin;
 
  char otype=tolower(argv[1][0]);
 
@@ -36,7 +37,17 @@ int main(int argc,char *argv[])
   if (argc!=4)
    Usage();
   ncsv=string(argv[2]);
+  ngpcsv="";
   nbin=string(argv[3]);
+ }
+
+ if (otype=='w')
+ {
+  if (argc!=5)
+   Usage();
+  ncsv=string(argv[2]);
+  ngpcsv=string(argv[3]);
+  nbin=string(argv[4]);
  }
 
  if (otype=='b')
@@ -82,8 +93,9 @@ int main(int argc,char *argv[])
      }
      break;
      case 't':
+     case 'w':
      {
-      TranscriptSet tset(ncsv);
+      TranscriptSet tset(ncsv,ngpcsv);
       tset.SaveAsBinary(nbin);
      }
      break;

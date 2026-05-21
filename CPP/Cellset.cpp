@@ -30,6 +30,9 @@ CellSet::CellSet(string fname,bool check)
   }
  }
 
+ bool errorisfalse;
+ unassignedcell = new Cell(UnassignedCellCode,0.0,0.0,0,0,0,0,0,0,0.0,0.0,errorisfalse);
+
  FillId2place();
 
  if (check)
@@ -52,10 +55,20 @@ void CellSet::CellSetFromCSV(string fname)
   // First, read the header line
  string cell_entry;
  getline(f,cell_entry);
+ vector<string_view> header=parseCSVRow(cell_entry,",");
+ unsigned int num_fields=header.size();
+ if (num_fields!=10 && (num_fields!=11))
+  ERRPROG("CellSetFromCSV: header from file " << fname << " does not have 10 or 11 fields. Header is \n" << cell_entry << "\n";)
+ if (num_fields==10 && cell_entry.find("deprecated_codeword_counts")!=string::npos)
+  ERRPROG("CellSetFromCSV: header from file " << fname << " has 10 fields but contains the field 'deprecated_codeword_counts' which should not be present.\nheader is \n" << cell_entry << "\n";)
+
  if (DEB)
  {
   cout << "Header from file " << fname << ":\n";
   cout << cell_entry << endl;
+  cout << "It has " << num_fields << " fields.\n";
+  if (num_fields==10)
+   cout << "Field 'deprecated_codeword_counts' should not be present.\n";
  }
  line++;
 
@@ -67,8 +80,8 @@ void CellSet::CellSetFromCSV(string fname)
  {
   vector<string_view> vs=parseCSVRow(cell_entry,",");
 
-  if (vs.size()!=11)
-   ERRPROG("Error at line " << line << " of input file " << fname << ". It hasn't 11 fields but " << vs.size() << ". Line is:\n" << cell_entry << endl;)
+  if (vs.size()!=num_fields)
+   ERRPROG("Error at line " << line << " of input file " << fname << ". It hasn't " << num_fields << " fields but " << vs.size() << ". Line is:\n" << cell_entry << endl;)
 
   idp=vs[0];
   xp=atof(vs[1].data());
@@ -77,11 +90,20 @@ void CellSet::CellSetFromCSV(string fname)
   cpcp=atoi(vs[4].data());
   cccp=atoi(vs[5].data());
   uccp=atoi(vs[6].data());
-  dccp=atoi(vs[7].data());
-  tcp=atoi(vs[8].data());
-  areap=atof(vs[9].data());
-  nuc_areap=atof(vs[10].data());
-
+  if (num_fields==11)
+  {
+   dccp=atoi(vs[7].data());
+   tcp=atoi(vs[8].data());
+   areap=atof(vs[9].data());
+   nuc_areap=atof(vs[10].data());
+  }
+  else
+  {
+   dccp=0;
+   tcp=atoi(vs[7].data());
+   areap=atof(vs[8].data());
+   nuc_areap=atof(vs[9].data());
+  }
   //st >> idp >> xp >> yp >> trcp >> cpcp >> cccp >> uccp >> dccp >> tcp >> areap >> nuc_areap;
 
   // Round to num_dec_places the position and area values.
@@ -124,6 +146,9 @@ void CellSet::CellSetFromBin(string fname)
 
 Cell& CellSet::GetCellRef(std::string idc)
 {
+ if (idc==UnassignedCellCode)
+  return(*unassignedcell);
+
  if (id2place.contains(idc))
   return(cset[id2place[idc]]);
  else

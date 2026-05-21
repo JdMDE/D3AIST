@@ -12,13 +12,12 @@ if(POLICY CMP0167) # Use upstream's FindBoost.cmake to find Boost libraries.
 endif()
 
 # This should not be needed, but CMake could not find my ITKConfig.cmake file unless the path is explictly stated
-# If FIND_PACKAGE(ITK) fails in your system, set the correct directory for it and uncomment next line
-# SET(CMAKE_PREFIX_PATH "/usr/lib64/cmake/InsightToolkit")
+SET(CMAKE_PREFIX_PATH "/usr/lib64/cmake/InsightToolkit")
 FIND_PACKAGE(ITK)
 
 # This is for my particular installation directories. Change it to fit your system.
 # If not set, it defaults to /usr/local
-# SET(CMAKE_INSTALL_PREFIX "/home/RAID5" CACHE STRING "Directory for local instalation" FORCE)
+SET(CMAKE_INSTALL_PREFIX "/home/RAID5" CACHE STRING "Directory for local instalation" FORCE)
 
 ADD_DEFINITIONS(-Wall -Wno-dev -O2)
 
