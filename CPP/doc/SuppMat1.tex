@@ -36,13 +36,14 @@ $ csv2bin <object_type> <file> [<cell_bound_file>] [<nucleus_bound_file>] <bin_f
   'c' to convert a cell set,
   'b' to convert a cell set plus a cell boundary,
   'n' to convert a cell set plus a nucleus boundary,
-  'a' to convert a cell set, a cell boundary and a nucleus boundary, or
-  't' to convert a transcript set.
+  'a' to convert a cell set, a cell boundary and a nucleus boundary,
+  't' to convert a transcript set,
+  'w' to convert a transcript set without codewords (needs a gene panel file as second argument)
  Arguments between [ ] are required for the appropriate types (b,n or a) according to type.
  The resulting binary file must be always the last argument.
 \end{verbatim}
-All the files except the binary output are assumed to be .csv. Therefore, typical calls for one of the cases, here for patient 1 whose data are in folder
-P1\_CRC\_Add\_on\_FFPE\_outs, would be:
+All the files except the binary output are assumed to be .csv. Therefore, typical calls for one of the cases, as an example for patient 1 whose data
+could be in folder P1\_CRC\_Add\_on\_FFPE\_outs, would be:
 \ \\
 \verb|csv2bin p GSE280314_gene_panel.csv GSE280314_gene_panel.bin|\\
 \verb|csv2bin a P1_CRC_Add_on_FFPE_outs/cell.csv P1_CRC_Add_on_FFPE_outs/cell_boundaries.csv |$\setminus$
@@ -158,6 +159,8 @@ this name plus GeneName\_GeneCode appended and with extension .tif
 are integer numbers in 0..255. Use {\tt none} or omit it if you have not asked for  the generation of image files
 \item[OutHistFile:] Name of a .csv file with the gene name and number of event transcription counts of each gene inside the area (only for events with 
 quality  bigger than the quality threshold, QvThres). Use {\tt none} or omit it if you don't need to generate this file
+\item[CheckThisFile:] Boolean value (true/false) to indicate that we want to check the syntax and parameters of this file before execution. Default value
+is false. Use true just to check before launch the program and set it to false or omit it afterwards.
 \end{description}
 \newpage
 A typical example of configuration file is as follows:
@@ -214,10 +217,7 @@ Execution time is never higher than a few minutes in a typical Intel/AMD
 modern processor at clock frequency of 4GHz.
 
 The programs in R, specifically the evaluation of the K-function using the {\tt spatstat}
-package, are slower with execution times for very big areas or even the whole image that 
-can arrive to several hours. Even {\tt spatstat} is implemented in C at low
-level, it is a serial implementation. This suggest as a future improvement
-a possible parallel reimplementation.
+package, are relatively slow for very big areas or even the whole image. 
 
 \end{document}
 
