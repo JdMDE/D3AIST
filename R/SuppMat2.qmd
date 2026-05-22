@@ -103,20 +103,19 @@ handled by R (format .rda).
 ```{r}  
 #| label: supmat2  
 #| eval: false
-PrependPath="/home/RAID5/SP_TRANS/FINAL_BMC_AREAS/P"
+PrependPath="/home/RAID5/SP_TRANS/FINAL_BMC_AREAS"
+PrependPath=paste0(PrependPath,"/P")
 for(i in c(1,2,5)){
     switch(as.character(i), 
-           "1" = {areasn = c(0:4,"c","e")},
-           "2" = {areasn = c(0:2,"d","f")},
-           "5" = {areasn = c(0:2,"h")}
+           "1" = {areasn = c("c","e")},
+           "2" = {areasn = c("d","f")},
+           "5" = {areasn = c("h")}
            ) 
     for(j in areasn){
         cat("Case ",i," Area ",j,"\n")
-        dirbase = paste0(PrependPath,
-                         i,"/C",i,"_Area",j,"/")
-        namebase = paste0("Case",case,"_")
-        x = do.ppp(namebase=namebase,ff=1,min.n = 10)
-        save(x,file=paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,
+        dirbase = paste0(PrependPath,i,"/C",i,"_Area",j,"/")
+        x = do.ppp(dirbase=dirbase,case=i,ff=1,min.n = 10)
+        save(x,file=paste0("./data/local/x_l_case_",i,"_area_",j,"_ff_",1,
                            ".rda"))
     }
 }
@@ -162,13 +161,13 @@ rvalues = seq(0,152,2)
 ff = 1
 for(i in c(1,2,5)){
     switch(as.character(i),
-           "1" = {areasn = c(0:4,"c","e")},
-           "2" = {areasn = c(0:2,"d","f")},
-           "5" = {areasn = c(0:2,"h")}
+           "1" = {areasn = c("c","e")},
+           "2" = {areasn = c("d","f")},
+           "5" = {areasn = c("h")}
            )
     for(j in areasn){
         cat("Case ",i," Area ",j,"\n")
-        file_x = paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
+        file_x = paste0("./data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
         load(file_x)
         sel = which(!is.na(x))
         pairs1 = t(combn(sel,2))
@@ -199,11 +198,11 @@ for(i in c(1,2,5)){
                     ncol=length(rvalues),byrow=TRUE)
         pcf = matrix(unlist(lapply(pcf.l,function(x) x$iso)),
                      ncol=length(rvalues),byrow=TRUE)
-        save(kc,file=paste0("results/kc_l_",i,"_ff_",ff,"_area_",j,
+        save(kc,file=paste0("./results/local/kc_l_",i,"_ff_",ff,"_area_",j,
                             ".rda"))
-        save(Lc,file=paste0("results/Lc_l_",i,"_ff_",ff,"_area_",j,
+        save(Lc,file=paste0("./results/local/Lc_l_",i,"_ff_",ff,"_area_",j,
                             ".rda"))
-        save(pcf,file=paste0("results/pcf_l_",i,"_ff_",ff,"_area_",j,
+        save(pcf,file=paste0("./results/local/pcf_l_",i,"_ff_",ff,"_area_",j,
                              ".rda"))
     }
 }
@@ -229,20 +228,20 @@ ff = 1
 for(desc in c("kc","Lc","pcf")){
     for(i in c(1,2,5)){
         switch(as.character(i),
-               "1" = {areasn = c(0:4,"c","e")},
-               "2" = {areasn = c(0:2,"d","f")},
-               "5" = {areasn = c(0:2,"h")}
+               "1" = {areasn = c("c","e")},
+               "2" = {areasn = c("d","f")},
+               "5" = {areasn = c("h")}
                )
        for(j in areasn){
             cat("Case ",i," Area ",j,"\n")
-            file_desc = paste0("results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+            file_desc = paste0("./results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
             load(file_desc)
              switch(desc,
                "kc" = {sig = oneRow(x=kc,method="all")},
                "Lc" = {sig = oneRow(x=Lc,method="all")},
                "pcf" = {sig = oneRow(x=pcf,method="all")}
                )
-            file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+            file_sig = paste0("./results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
             save(sig,file=file_sig)
         }
     }
@@ -252,17 +251,17 @@ for(desc in c("kc","Lc","pcf")){
 
 ## side  
 ff = 1
-for(desc in c("pcf")){
+for(desc in c("kc","Lc","pcf")){
     for(i in c(1,2,5)){
         switch(as.character(i),
-               "1" = {areasn = c(0:4,"c","e")},
-               "2" = {areasn = c(0:2,"d","f")},
-               "5" = {areasn = c(0:2,"h")}
+               "1" = {areasn = c("c","e")},
+               "2" = {areasn = c("d","f")},
+               "5" = {areasn = c("h")}
                )
         for(j in areasn){
             cat("Case ",i," fraction ", ff," area ",j,"\n")
-            file_desc = paste0("results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
-            file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+            file_desc = paste0("./results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+            file_sig = paste0("./results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
             load(file_desc)
             load(file_sig)
             switch(desc,
@@ -270,8 +269,9 @@ for(desc in c("pcf")){
                    "Lc" = {side_out = oneRowSide(x=Lc,sig=sig)},
                    "pcf" = {side_out = oneRowSide(x=pcf,sig=sig)}
                    )
-            file_sig_side = paste0("results/local/sig_side_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
-            save(side_out$side,file=file_sig_side)
+            file_sig_side = paste0("./results/local/sig_side_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
+            side=side_out$side
+            save(side,file=file_sig_side)
         }
     }
 }
@@ -306,36 +306,34 @@ Next, we generate the graphs for local point patterns.
 #| label: supmat6
 #| eval: false
 
-source("functions_srt.R")
-
 ff = 1
 for(desc in c("kc","Lc")){
     for(i in c(1,2,5)){
         switch(as.character(i), 
-               "1" = {areasn = c(0:4,"c","e")},
-               "2" = {areasn = c(0:2,"d","f")},
-               "5" = {areasn = c(0:2,"h")}
+               "1" = {areasn = c("c","e")},
+               "2" = {areasn = c("d","f")},
+               "5" = {areasn = c("h")}
                ) 
         for(j in areasn){
             cat("desc ",desc,"Case ",i," Area ",j,"\n")
-            file_x = paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
-            file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_x = paste0("./data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
+            file_sig = paste0("./results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                               ".rda")
-            file_sig_side = paste0("results/local/sig_side_",desc,"_l_",i,"_ff_",ff,
+            file_sig_side = paste0("./results/local/sig_side_",desc,"_l_",i,"_ff_",ff,
                                    "_area_",j,".rda")
             file_annotation = "annotation.rda"
             g = do_graph(file_x,file_sig,file_sig_side,file_annotation)
-            file_plot=paste0("figures/local/graph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_plot=paste0("./figures/local/graph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                              ".png")
             png(file_plot)
             plot(g)
             dev.off()
-            file_graph = paste0("figures/local/graph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_graph = paste0("./figures/local/graph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                             ".graph")
             save(g,file=file_graph)
             metag = data.frame(V1 = E(g)$label1,V2 =  E(g)$label2,width = E(g)$width,
                                    out = factor(E(g)$out,levels=1:2,labels=c("low","up")))
-            file_metag = paste0("figures/local/metagraph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_metag = paste0("./figures/local/metagraph_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                                     ".csv")
             write.csv(metag,file=file_metag)
         }
@@ -362,25 +360,25 @@ df_all = NULL
 for(desc in c("kc","Lc")){
     for(i in c(1,2,5)){
         switch(as.character(i), 
-               "1" = {areasn = c(0:4,"c","e")},
-               "2" = {areasn = c(0:2,"d","f")},
-               "5" = {areasn = c(0:2,"h")}
+               "1" = {areasn = c("c","e")},
+               "2" = {areasn = c("d","f")},
+               "5" = {areasn = c("h")}
                ) 
         for(j in areasn){
             cat("desc ",desc,"Case ",i," Area ",j,"\n")
-            file_x = paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
+            file_x = paste0("./data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
             load(file_x)
             sel = which(!is.na(x))
             pairs1 = t(combn(sel,2))
-            file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_sig = paste0("./results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                               ".rda")
             load(file_sig)
             pairs1 = pairs1[sig,]
             sel1 = sort(unique(c(pairs1[,1],pairs1[,2])))
-            file_sig_side = paste0("results/local/sig_side_",desc,"_l_",i,"_ff_",ff,
+            file_sig_side = paste0("./results/local/sig_side_",desc,"_l_",i,"_ff_",ff,
                                    "_area_",j,".rda")
             load(file_sig_side)
-            file_range =paste0("results/local/ranges_",desc,"_l_",i,"_ff_",ff,"_area_",j,
+            file_range =paste0("./results/local/ranges_",desc,"_l_",i,"_ff_",ff,"_area_",j,
                              ".csv")
             df = data.frame(desc= rep(desc,nrow(pairs1)),
                             case = rep(i,nrow(pairs1)),
@@ -394,55 +392,7 @@ for(desc in c("kc","Lc")){
         }
     }
 }
-save(df_all,file = "results/local/df_all.rda")
+save(df_all,file = "./results/local/df_all.rda")
 
 ```
 
-## Envelopes  
-
-```{r}
-#| label: supmat8
-#| eval: false
-load("results/local/df_all.rda")
-df_all
-```
-
-
-### Local interactions  
-
-```{r}
-#| label: supmat9
-#| eval: false
-
-ff = 1
-desc = "kc"
-file_annotation = "annotation.rda"
-dir_figures ="figures/local/"
-
-## Auxiliary function to do envelopes 
-aux_do_env = function(i,j,ff=1,genes){
-    file_x = paste0("../data/local/x_l_case_",i,"_area_",j,"_ff_",1,".rda")
-    file_sig = paste0("results/local/sig_",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
-    file_desc = paste0("results/local/",desc,"_l_",i,"_ff_",ff,"_area_",j,".rda")
-    file_env = paste0(dir_figures,"Case_",i,"_Area_",j,"_",genes[1],"_",genes[2],
-                      "_",desc,"_ff_",ff,"_env.png")
-    p = do_env(file_x=file_x,file_sig=file_sig,file_desc=file_desc,
-               desc="kc",genes=genes,
-               file_annotation=file_annotation,file_env=file_env)
-}
-
-aux_do_env(i=1,j="c",ff=1,genes =  c("CXCL13","CXCL10"))
-aux_do_env(i=1,j="e",ff=1,genes =   c("SPP1","CHI3L1"))
-aux_do_env(i=1,j="e",ff=1,genes = c("SPP1","MMP9"))
-aux_do_env(i=1,j="e",ff=1,genes =  c("MZB1","MUC5B"))
-aux_do_env(i=1,j="e",ff=1,genes =  c("SPP1","MMP3"))
-aux_do_env(i=2,j="d",ff=1,genes =   c("CHI3L1","REG3A"))
-aux_do_env(i=2,j="d",ff=1,genes =  c("SPP1","COMP"))
-aux_do_env(i=2,j="f",ff=1,genes =  c("CHI3L1","MMP12"))
-aux_do_env(i=2,j="f",ff=1,genes =  c("CHI3L1","COMP"))
-aux_do_env(i=5,j="h",ff=1,genes =  c("CXCL9","IDO1")) 
-aux_do_env(i=5,j="h",ff=1,genes =  c("CXCL9","GREM1"))
-
-
-
-``` 

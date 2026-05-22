@@ -1,0 +1,19 @@
+# WARNING: PrependPath be filled with the path where you have downloaded the data for GSE280314.
+# This directory should contain the gene panel common to all cases.
+# Then, we assume each patient will have his/her specific files (cells.csv and transcipts.csv) in
+# subdirectories P1, P2 and P5, which must have previously created with the script createdirs.sh
+PrependPath: /home/RAID5/SP_TRANS/FINAL_BMC_AREAS
+Genes: GSE280314_gene_panel.csv
+Cells: P2/cells.csv
+Transcripts: P2/transcripts.csv
+Spacing: 0.2125 0.2125
+Dimensions: 31395 34224
+PixPerBin: 1
+AoIWin: 2069.3250 2647.3250 2340.4750 2898.0750
+QvThres: 30
+TargetNames: MMP1,REG3A,CXCL9,CXCL10,SPP1,COMP,CD27,MZB1
+GenMarks: true
+OutRfile: P2/C2_Aread/Case2_
+OutImfile: P2/C2_Imad/Case2_.tif
+ColorFile: colvalues.csv
+OutHistfile: P2/C2_Aread.hist
