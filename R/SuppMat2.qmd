@@ -1,5 +1,8 @@
 ---  
-title:   "Supplementary material 2: Statistical analysis."  
+title:   "Supplementary material 2 \\
+GEO: GSE280314, GSE280318"
+execute:
+   warning: false
 author:  "T. Leon, J. Domingo, A.L. Riffo-Campos and G. Ayala"  
 date:  "`r   Sys.Date()`"  
 address: Departamento de Estadística e I.O. Universidad de Valencia  
@@ -102,7 +105,7 @@ handled by R (format .rda).
 
 ```{r}  
 #| label: supmat2  
-#| eval: false
+#| eval: true
 PrependPath="/home/RAID5/SP_TRANS/FINAL_BMC_AREAS"
 PrependPath=paste0(PrependPath,"/P")
 for(i in c(1,2,5)){
@@ -154,7 +157,7 @@ using the Kcross, Lcross, and pcfcross functions from the R package spatstat
 
 ```{r}
 #| label: supmat3
-#| eval: false
+#| eval: true
 
 detectCores()
 rvalues = seq(0,152,2)
@@ -222,7 +225,7 @@ as this directionality provides further information about the nature of the devi
 
 ```{r}
 #| label: supmat4
-#| eval: false
+#| eval: true
 
 ff = 1
 for(desc in c("kc","Lc","pcf")){
@@ -289,7 +292,7 @@ First, we establish the correspondence between Ensembl identifiers and gene symb
 
 ```{r}
 #| label: supmat5
-#| eval: false
+#| eval: true
 
 genes = read.csv("GSE280314_gene_panel.csv",header=TRUE,sep="\t")
 ensembl = genes$id[1:100]
@@ -304,7 +307,7 @@ Next, we generate the graphs for local point patterns.
 
 ```{r}
 #| label: supmat6
-#| eval: false
+#| eval: true
 
 ff = 1
 for(desc in c("kc","Lc")){
@@ -351,7 +354,7 @@ for(desc in c("kc","Lc")){
 
 ```{r}
 #| label: supmat7
-#| eval: false
+#| eval: true
 
 ff = 1
 file_annotation ="annotation.rda"
