@@ -1,5 +1,8 @@
 # D3AIST
-Softfware to apply the D3AIST (Data-Driven Detection of Atypical Interactions in Spatial Transcriptomics) methodology to spatial transcriptomics data
+Softfware to apply the D3AIST (Data-Driven Detection of Atypical Interactions in Spatial Transcriptomics) methodology to spatial transcriptomics data. This software implements the method described in paper "D3aist: data-driven detection of atypical interactions in spatial transcriptomics" available in open access from https://link.springer.com/article/10.1186/s12864-026-13147-2
+
+Authors: Juan Domingo, Teresa Leon, Guillermo Ayala.
+
 * The software takes histopathological images and their spatial transcriptomics data
 * Currently, it works with Xenium data format but it could be in principle applied to any SPT data
 * The software has been tested with publicly available GSE280318 dataset https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280318
